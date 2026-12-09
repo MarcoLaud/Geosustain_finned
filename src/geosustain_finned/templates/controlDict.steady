@@ -1,0 +1,41 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+application     simpleFoam;
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         $end_time;
+
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   $write_interval;
+purgeWrite      0;
+writeFormat     binary;
+writePrecision  12;
+writeCompression off;
+timeFormat      general;
+timePrecision   10;
+runTimeModifiable yes;
+
+libs
+(
+    "libfieldFunctionObjects.so"
+    "libsolverFunctionObjects.so"
+    "libutilityFunctionObjects.so"
+    "libforces.so"
+    "libfvOptions.so"
+);
+
+functions
+{
+$functions
+}

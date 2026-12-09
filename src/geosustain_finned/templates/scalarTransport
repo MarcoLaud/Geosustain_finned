@@ -1,0 +1,26 @@
+$name
+    {
+        type            scalarTransport;
+        libs            ("libsolverFunctionObjects.so");
+        field           $field;
+        phi             phi;
+        D               $diffusivity;
+        bounded01       false;
+        resetOnStartUp  false;
+        nCorr           0;
+        executeControl  timeStep;
+        writeControl    writeTime;
+        fvOptions
+        {
+            sink
+            {
+                type            scalarSemiImplicitSource;
+                selectionMode   all;
+                volumeMode      specific;
+                injectionRateSuSp
+                {
+                    $field      ($sink 0);
+                }
+            }
+        }
+    }

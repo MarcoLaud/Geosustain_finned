@@ -1,0 +1,43 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+
+application     $application;
+
+startFrom       $start_from;
+startTime       $start_time;
+stopAt          endTime;
+endTime         $end_time;
+
+deltaT          $delta_t;
+
+writeControl    adjustableRunTime;
+writeInterval   $write_interval;
+purgeWrite      0;
+writeFormat     binary;
+writePrecision  12;
+writeCompression off;
+timeFormat      general;
+timePrecision   10;
+runTimeModifiable yes;
+
+adjustTimeStep  $adjust_time_step;
+maxCo           $max_co;
+maxDeltaT       $max_dt;
+
+libs
+(
+    "libfieldFunctionObjects.so"
+    "libsolverFunctionObjects.so"
+    "libfvOptions.so"
+);
+
+functions
+{
+$functions
+}
